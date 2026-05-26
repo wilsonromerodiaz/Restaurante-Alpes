@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Casa Los Alpes — Sevilla, Valle del Cauca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tierra-oscuro: #5C3D2E;
+    --tierra-medio: #8B5E3C;
+    --tierra-calido: #C17F4A;
+    --arena-claro: #F2E8D9;
+    --arena-suave: #EAD9C0;
+    --crema: #FAF5EE;
+    --verde-oliva: #7A8450;
+    --carbon: #2C2418;
+    --blanco-roto: #FDF8F2;
+    --acento: #D4914A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background-color: var(--crema); color: var(--carbon); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(44,36,24,0.97); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+    border-bottom: 2px solid var(--tierra-calido);
+  }
+  nav .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--arena-claro); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.05em;
+  }
+  nav ul { display: flex; gap: 1.6rem; list-style: none; }
+  nav ul li a {
+    color: var(--arena-suave); text-decoration: none; font-size: 0.8rem;
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; transition: color 0.3s;
+  }
+  nav ul li a:hover { color: var(--tierra-calido); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--tierra-oscuro) 0%, var(--tierra-medio) 50%, var(--tierra-calido) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 64px;
+  }
+  #hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-content { text-align: center; position: relative; z-index: 2; padding: 2rem; }
+  .hero-logo-wrap {
+    display: flex; justify-content: center; margin-bottom: 2.5rem;
+  }
+  .hero-logo-wrap img {
+    height: 190px; width: 190px; border-radius: 50%;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    background: white; padding: 6px; object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .hero-logo-wrap img:hover { transform: scale(1.06); }
+  .hero-logo-placeholder {
+    height: 190px; width: 190px; border-radius: 50%;
+    background: white; display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900;
+    color: var(--tierra-oscuro); box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    letter-spacing: -1px;
+  }
+  .hero-tag {
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--tierra-calido); margin-bottom: 1rem; font-weight: 700;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    color: var(--arena-claro); font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem;
+  }
+  .hero-title span { color: var(--tierra-calido); }
+  .hero-subtitle {
+    font-size: 0.95rem; color: rgba(242,232,217,0.75);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    max-width: 600px; margin: 0 auto 2.5rem;
+    color: rgba(242,232,217,0.85); font-size: 1.05rem; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--tierra-calido); color: var(--carbon);
+    padding: 0.85rem 2.2rem; border: none; border-radius: 2px;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.85rem; cursor: pointer; text-decoration: none;
+    transition: background 0.3s, transform 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--acento); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--arena-claro);
+    padding: 0.85rem 2.2rem; border: 2px solid var(--arena-suave); border-radius: 2px;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.85rem; cursor: pointer; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(234,217,192,0.15); border-color: var(--tierra-calido); color: var(--arena-claro); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--tierra-calido); font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; color: var(--tierra-oscuro); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--tierra-calido), var(--acento));
+    margin-bottom: 2rem;
+  }
+
+  /* MISIÓN VISIÓN VALORES */
+  #mision-vision { background: var(--blanco-roto); }
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+  .valores-titulo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--tierra-oscuro); margin: 3rem 0 1.2rem; }
+  .valores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+  .valor-chip {
+    background: white; border-top: 4px solid var(--tierra-calido);
+    padding: 1.5rem 1rem; text-align: center;
+    box-shadow: 0 4px 14px rgba(92,61,46,0.08); transition: transform 0.3s;
+  }
+  .valor-chip:hover { transform: translateY(-4px); }
+  .valor-emoji { font-size: 2rem; margin-bottom: 0.6rem; }
+  .valor-chip h5 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--tierra-oscuro); margin-bottom: 0.4rem; }
+  .valor-chip p { font-size: 0.8rem; color: #7A6A5A; line-height: 1.5; }
+  .mv-card {
+    background: var(--crema); border-left: 5px solid var(--tierra-calido);
+    padding: 2.5rem; box-shadow: 0 4px 20px rgba(92,61,46,0.1);
+    position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .mv-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(92,61,46,0.18); }
+  .mv-card::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px; background: var(--arena-suave); border-radius: 0 0 0 80px; opacity: 0.5;
+  }
+  .mv-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .mv-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--tierra-calido); font-weight: 700; margin-bottom: 0.5rem; }
+  .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--tierra-oscuro); margin-bottom: 1rem; }
+  .mv-card p { line-height: 1.8; color: #4A3728; font-size: 0.98rem; }
+
+  /* EQUIPO */
+  #equipo { background: linear-gradient(135deg, var(--tierra-oscuro) 0%, #3D2A1E 100%); }
+  #equipo .section-title { color: var(--arena-claro); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem; margin-top: 2.5rem;
+  }
+  .team-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(193,127,74,0.3);
+    padding: 1rem 0.8rem; text-align: center;
+    transition: background 0.3s, transform 0.3s; position: relative; overflow: hidden;
+  }
+  .team-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--tierra-calido); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .team-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .team-card:hover::before { transform: scaleX(1); }
+  .team-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--tierra-calido), var(--acento));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1rem; color: white; font-weight: 700;
+    margin: 0 auto 0.6rem; overflow: hidden;
+  }
+  .team-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .team-card h4 { font-family: 'Playfair Display', serif; color: var(--arena-claro); font-size: 0.82rem; margin-bottom: 0.25rem; }
+  .team-card .role { font-size: 0.65rem; color: var(--tierra-calido); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 700; }
+  .team-card p { font-size: 0.78rem; color: rgba(242,232,217,0.65); line-height: 1.5; }
+  .team-placeholder { border: 2px dashed rgba(193,127,74,0.4); }
+  .team-placeholder .team-avatar { background: rgba(193,127,74,0.2); font-size: 1rem; color: rgba(193,127,74,0.6); }
+
+  /* HISTORIA */
+  #historia { background: var(--blanco-roto); }
+  .historia-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: start; margin-bottom: 3rem;
+  }
+  .historia-logo-wrap {
+    display: flex; justify-content: center; align-items: center;
+    background: white; padding: 0; box-shadow: 0 8px 32px rgba(92,61,46,0.15);
+    overflow: hidden;
+  }
+  .historia-img-placeholder {
+    width: 100%; height: 340px; background: var(--arena-suave);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--tierra-medio);
+    gap: 0.8rem; cursor: pointer; border: 3px dashed var(--tierra-calido);
+  }
+  .historia-img-placeholder .img-icon { font-size: 2.5rem; }
+  .historia-img-placeholder span { font-size: 0.8rem; color: var(--tierra-medio); letter-spacing: 0.05em; }
+  .historia-logo-wrap img {
+    width: 100%; height: 340px; object-fit: cover; display: block;
+  }
+  .historia-intro-text h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--tierra-oscuro); margin-bottom: 1rem; }
+  .historia-intro-text p { line-height: 1.8; color: #4A3728; margin-bottom: 1rem; }
+  .caso-tag {
+    display: inline-block; background: var(--arena-suave); color: var(--tierra-medio);
+    font-size: 0.75rem; padding: 0.3rem 0.8rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.5rem; margin-bottom: 0.5rem;
+  }
+  .hitos-wrap { margin-top: 2rem; }
+  .hitos-wrap h4 { font-family: 'Playfair Display', serif; color: var(--tierra-oscuro); font-size: 1.2rem; margin-bottom: 1.2rem; }
+  .hitos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .hito-chip {
+    background: white; border-left: 4px solid var(--tierra-calido);
+    padding: 1rem 1.2rem; box-shadow: 0 2px 8px rgba(92,61,46,0.08); text-align: center;
+  }
+  .hito-chip .hito-year { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--tierra-calido); }
+  .hito-chip p { font-size: 0.85rem; color: #4A3728; line-height: 1.5; margin-top: 0.3rem; }
+
+  /* DIAGNÓSTICO PRELIMINAR */
+  #diagnostico { background: linear-gradient(160deg, var(--tierra-oscuro), #4A2E1E); }
+  #diagnostico .section-title { color: var(--arena-claro); }
+  #diagnostico .section-tag { color: var(--tierra-calido); }
+  .diag-intro { color: rgba(242,232,217,0.8); max-width: 700px; line-height: 1.8; margin-bottom: 2.5rem; font-size: 0.98rem; }
+  .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .problem-chip {
+    background: rgba(255,255,255,0.07); border-left: 4px solid var(--tierra-calido);
+    padding: 1.2rem; transition: background 0.3s;
+  }
+  .problem-chip:hover { background: rgba(193,127,74,0.12); }
+  .problem-chip .chip-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .problem-chip p { font-size: 0.9rem; color: rgba(242,232,217,0.85); line-height: 1.5; font-weight: 600; }
+
+  /* HALLAZGOS */
+  #hallazgos {
+    background: var(--crema);
+    position: relative; overflow: hidden;
+  }
+  #hallazgos::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    border: 60px solid rgba(193,127,74,0.07);
+    pointer-events: none;
+  }
+  #hallazgos::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 40px solid rgba(193,127,74,0.05);
+    pointer-events: none;
+  }
+  /* círculos decorativos de imagen en hallazgos */
+  .hallazgos-deco {
+    display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; align-items: center;
+  }
+  .hallazgos-deco-circle {
+    width: 90px; height: 90px; border-radius: 50%;
+    border: 3px solid var(--tierra-calido);
+    background: var(--arena-suave);
+    box-shadow: 0 6px 20px rgba(92,61,46,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hallazgos-deco-circle:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(92,61,46,0.25); }
+  .hallazgos-deco-circle.large { width: 120px; height: 120px; border-width: 4px; font-size: 2.6rem; }
+  .hallazgos-deco-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+  .hallazgos-deco-line {
+    flex: 1; min-width: 30px; max-width: 60px;
+    height: 2px; background: linear-gradient(to right, var(--tierra-calido), rgba(193,127,74,0.2));
+  }
+  .hallazgos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 0; position: relative; z-index: 1;
+  }
+  .hallazgo-card {
+    background: white;
+    padding: 0;
+    box-shadow: 0 6px 28px rgba(92,61,46,0.1);
+    transition: transform 0.35s, box-shadow 0.35s;
+    position: relative; overflow: hidden; border-radius: 4px;
+  }
+  .hallazgo-card:hover { transform: translateY(-7px); box-shadow: 0 18px 40px rgba(92,61,46,0.18); }
+  .hallazgo-card-top {
+    background: linear-gradient(135deg, var(--tierra-oscuro), var(--tierra-medio));
+    padding: 1.4rem 1.8rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    position: relative; overflow: hidden;
+  }
+  .hallazgo-card-top::after {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hallazgo-num {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900;
+    color: var(--tierra-calido); line-height: 1; flex-shrink: 0;
+    opacity: 0.85;
+  }
+  .hallazgo-card-top h4 {
+    font-family: 'Playfair Display', serif; font-size: 1rem;
+    color: var(--arena-claro); margin-top: 0.4rem; line-height: 1.35;
+  }
+  .hallazgo-card-body { padding: 1.4rem 1.8rem 1.6rem; }
+  .hallazgo-card-body p { font-size: 0.87rem; color: #5A4535; line-height: 1.78; }
+
+  /* PROPUESTA DE MEJORA */
+  #propuesta {
+    background: linear-gradient(170deg, var(--blanco-roto) 60%, var(--arena-suave) 100%);
+    position: relative; overflow: hidden;
+  }
+  /* círculos decorativos flotantes en propuesta */
+  #propuesta::before {
+    content: '';
+    position: absolute; top: 50px; right: -60px;
+    width: 260px; height: 260px; border-radius: 50%;
+    border: 50px solid rgba(193,127,74,0.08);
+    pointer-events: none;
+  }
+  #propuesta::after {
+    content: '';
+    position: absolute; bottom: 30px; left: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 35px solid rgba(92,61,46,0.05);
+    pointer-events: none;
+  }
+  .propuesta-deco {
+    display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .propuesta-deco-circle {
+    border-radius: 50%; border: 3px solid var(--tierra-calido);
+    background: white; box-shadow: 0 4px 16px rgba(92,61,46,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .propuesta-deco-circle:hover { transform: rotate(15deg) scale(1.1); }
+  .propuesta-deco-circle.sm { width: 60px; height: 60px; }
+  .propuesta-deco-circle.md { width: 80px; height: 80px; font-size: 2rem; }
+  .propuesta-deco-circle.lg { width: 100px; height: 100px; font-size: 2.5rem; border-width: 4px; }
+  .propuesta-deco-text {
+    font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--tierra-medio);
+    font-style: italic; max-width: 260px; line-height: 1.5;
+  }
+  .propuesta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem; margin-top: 0; position: relative; z-index: 1;
+  }
+  .propuesta-card {
+    background: white; padding: 0; border-radius: 6px;
+    box-shadow: 0 6px 28px rgba(92,61,46,0.09);
+    transition: transform 0.35s, box-shadow 0.35s;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .propuesta-card:hover { transform: translateY(-7px); box-shadow: 0 20px 44px rgba(92,61,46,0.17); }
+  .propuesta-card-accent {
+    height: 5px;
+    background: linear-gradient(to right, var(--tierra-oscuro), var(--tierra-calido), var(--acento));
+  }
+  .propuesta-card-inner { padding: 1.8rem 2rem 2rem; flex: 1; }
+  .propuesta-icon-wrap {
+    width: 58px; height: 58px; border-radius: 50%;
+    border: 3px solid var(--arena-suave);
+    background: linear-gradient(135deg, var(--arena-claro), white);
+    box-shadow: 0 4px 14px rgba(92,61,46,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin-bottom: 1.2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .propuesta-card:hover .propuesta-icon-wrap {
+    transform: scale(1.12);
+    box-shadow: 0 8px 22px rgba(92,61,46,0.2);
+  }
+  .propuesta-card h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.05rem;
+    color: var(--tierra-oscuro); margin-bottom: 0.7rem; line-height: 1.35;
+  }
+  .propuesta-card p { font-size: 0.87rem; color: #5A4535; line-height: 1.78; }
+
+  /* Área de carga de imagen rectangular */
+  .img-upload-area {
+    width: 100%; height: 160px;
+    background: var(--arena-claro);
+    border: 2px dashed var(--tierra-calido);
+    border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.5rem; cursor: pointer; margin-bottom: 1.2rem;
+    overflow: hidden; position: relative;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .img-upload-area:hover { background: var(--arena-suave); border-color: var(--tierra-medio); }
+  .img-upload-area .upload-icon { font-size: 1.8rem; color: var(--tierra-calido); }
+  .img-upload-area .upload-text { font-size: 0.75rem; color: var(--tierra-medio); text-align: center; letter-spacing: 0.04em; }
+  .img-upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .img-upload-area img.uploaded-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+
+  /* Área de carga pequeña para recomendaciones */
+  .img-upload-area.sm { height: 110px; margin-bottom: 0.8rem; }
+
+  /* PLAN DE ACCIÓN — tarjetas */
+  #plan { background: var(--arena-claro); position: relative; overflow: hidden; }
+  #plan::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    border: 70px solid rgba(92,61,46,0.04);
+    pointer-events: none;
+  }
+  .plan-cards-wrap {
+    margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.4rem;
+    position: relative; z-index: 1;
+  }
+  .plan-cards-wrap::before {
+    content: '';
+    position: absolute; left: 38px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--tierra-calido), rgba(193,127,74,0.1));
+    z-index: 0;
+  }
+  .plan-card {
+    background: white; border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(92,61,46,0.09);
+    display: flex; gap: 0; overflow: hidden;
+    transition: transform 0.35s, box-shadow 0.35s;
+    position: relative;
+  }
+  .plan-card:hover { transform: translateX(6px); box-shadow: 0 10px 32px rgba(92,61,46,0.18); }
+  .plan-card-num {
+    width: 78px; flex-shrink: 0;
+    background: linear-gradient(160deg, var(--tierra-oscuro), var(--tierra-medio));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.5rem 0.5rem;
+    position: relative; z-index: 1;
+  }
+  .plan-card-num span {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900;
+    color: var(--tierra-calido); line-height: 1;
+  }
+  .plan-card-num small {
+    font-size: 0.6rem; color: rgba(242,232,217,0.5); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-top: 0.2rem;
+  }
+  .plan-card-body {
+    flex: 1; padding: 1.4rem 1.8rem; display: grid;
+    grid-template-columns: 1fr; gap: 0.5rem;
+  }
+  .plan-card-actividad {
+    font-family: 'Playfair Display', serif; font-size: 0.97rem;
+    color: var(--tierra-oscuro); line-height: 1.45; margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+  .plan-card-meta {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start;
+  }
+  .plan-meta-chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--arena-claro); border: 1px solid var(--arena-suave);
+    border-radius: 20px; padding: 0.25rem 0.75rem; font-size: 0.76rem;
+    color: #5A4535; line-height: 1.4; transition: background 0.2s;
+  }
+  .plan-card:hover .plan-meta-chip { background: var(--arena-suave); }
+  .plan-meta-chip .chip-label {
+    font-weight: 700; color: var(--tierra-medio);
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+    margin-right: 0.15rem;
+  }
+  .plan-card-indicador {
+    margin-top: 0.7rem; padding: 0.65rem 1rem;
+    background: linear-gradient(135deg, rgba(193,127,74,0.08), rgba(193,127,74,0.03));
+    border-left: 3px solid var(--tierra-calido); border-radius: 0 4px 4px 0;
+    font-size: 0.8rem; color: #6A4F3A; line-height: 1.55; font-style: italic;
+  }
+  .plan-card-indicador strong {
+    font-style: normal; color: var(--tierra-medio); font-size: 0.68rem;
+    text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.2rem;
+  }
+
+  /* RUTA DE INTERVENCIÓN — timeline circular */
+  #ruta {
+    background: linear-gradient(150deg, var(--tierra-oscuro) 0%, #2C1E12 100%);
+    position: relative; overflow: hidden;
+  }
+  #ruta::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 350px; height: 350px; border-radius: 50%;
+    border: 55px solid rgba(193,127,74,0.08);
+    pointer-events: none;
+  }
+  #ruta::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 250px; height: 250px; border-radius: 50%;
+    border: 40px solid rgba(193,127,74,0.06);
+    pointer-events: none;
+  }
+  #ruta .section-title { color: var(--arena-claro); }
+  #ruta .section-tag { color: var(--tierra-calido); }
+
+  /* imagen decorativa circular en ruta */
+  .ruta-header {
+    display: flex; align-items: center; gap: 2.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+  .ruta-img-circles {
+    display: flex; align-items: center; gap: -12px; flex-shrink: 0;
+    position: relative;
+  }
+  .ruta-circle {
+    border-radius: 50%; border: 3px solid rgba(193,127,74,0.6);
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: rgba(242,232,217,0.7);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, border-color 0.3s;
+    flex-shrink: 0;
+  }
+  .ruta-circle:hover { transform: scale(1.1); border-color: var(--tierra-calido); }
+  .ruta-circle.c1 { width: 70px; height: 70px; font-size: 1.6rem; }
+  .ruta-circle.c2 { width: 95px; height: 95px; font-size: 2rem; margin-left: -14px; border-width: 4px; }
+  .ruta-circle.c3 { width: 70px; height: 70px; font-size: 1.6rem; margin-left: -14px; }
+  .ruta-header-text { color: rgba(242,232,217,0.7); font-size: 0.9rem; line-height: 1.6; max-width: 380px; font-style: italic; }
+
+  .fases-wrap {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0; position: relative; z-index: 1;
+  }
+  .fase {
+    flex: 1; min-width: 140px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(193,127,74,0.18);
+    padding: 0 0 1.5rem; text-align: center;
+    position: relative; transition: background 0.3s, transform 0.3s;
+    display: flex; flex-direction: column; align-items: center;
+    overflow: hidden;
+  }
+  .fase::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--tierra-medio), var(--tierra-calido));
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .fase:hover::before { transform: scaleX(1); }
+  .fase:hover { background: rgba(193,127,74,0.1); transform: translateY(-6px); }
+  .fase:not(:last-child)::after {
+    content: ''; position: absolute; right: -1px; top: 28px;
+    width: 0; height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 8px solid rgba(193,127,74,0.35);
+    z-index: 3;
+  }
+  .fase-icon-circle {
+    width: 62px; height: 62px; border-radius: 50%;
+    border: 3px solid rgba(193,127,74,0.5);
+    background: rgba(193,127,74,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin: 1.6rem auto 0.8rem;
+    transition: border-color 0.3s, background 0.3s;
+    overflow: hidden;
+  }
+  .fase-icon-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+  .fase:hover .fase-icon-circle {
+    border-color: var(--tierra-calido);
+    background: rgba(193,127,74,0.22);
+  }
+  .fase-num {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900;
+    color: var(--tierra-calido); line-height: 1;
+  }
+  .fase h4 {
+    font-family: 'Playfair Display', serif; color: var(--arena-claro);
+    font-size: 0.88rem; margin-bottom: 0.5rem; letter-spacing: 0.02em; padding: 0 0.8rem;
+  }
+  .fase p { font-size: 0.78rem; color: rgba(242,232,217,0.55); line-height: 1.6; padding: 0 1rem; }
+  .fase .fecha {
+    display: inline-block; font-size: 0.65rem; color: var(--tierra-calido);
+    margin-top: 0.9rem; font-weight: 700; letter-spacing: 0.07em;
+    background: rgba(193,127,74,0.15); padding: 0.22rem 0.65rem;
+    border-radius: 20px; border: 1px solid rgba(193,127,74,0.3);
+  }
+
+  /* RECOMENDACIONES */
+  #conclusiones { background: var(--crema); }
+  .conclusiones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .conclusion-card {
+    background: white; padding: 2rem; border-bottom: 4px solid var(--tierra-calido);
+    box-shadow: 0 4px 16px rgba(92,61,46,0.08); transition: transform 0.3s;
+  }
+  .conclusion-card:hover { transform: translateY(-4px); }
+  .conclusion-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .conclusion-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--tierra-oscuro); margin-bottom: 0.7rem; }
+  .conclusion-card p { font-size: 0.88rem; color: #5A4535; line-height: 1.7; }
+
+  /* CONTACTO */
+  #contacto { background: var(--tierra-oscuro); text-align: center; }
+  #contacto .section-title { color: var(--arena-claro); }
+  .contacto-text { color: rgba(242,232,217,0.75); max-width: 500px; margin: 0 auto 2.5rem; font-size: 1rem; line-height: 1.7; }
+  .contacto-info { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .contacto-chip {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(193,127,74,0.3);
+    padding: 1.2rem 2rem; text-align: center; min-width: 180px; transition: background 0.3s;
+  }
+  .contacto-chip:hover { background: rgba(193,127,74,0.12); }
+  .contacto-chip .ci-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .contacto-chip p { font-size: 0.85rem; color: var(--arena-suave); }
+  .contacto-chip strong { color: var(--tierra-calido); display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--carbon); padding: 2rem; text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .footer-logo-placeholder {
+    height: 48px; width: 48px; border-radius: 50%; background: var(--tierra-medio);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 700; color: white; font-size: 0.9rem;
+  }
+  footer p { color: rgba(242,232,217,0.45); font-size: 0.8rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .delay-1 { animation-delay: 0.2s; opacity: 0; }
+  .delay-2 { animation-delay: 0.4s; opacity: 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .mv-grid, .historia-intro { grid-template-columns: 1fr; }
+    .fases-wrap { grid-template-columns: repeat(2, 1fr); }
+    .fase:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%); }
+    nav { padding: 0 1rem; }
+    #informe .section-inner > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Club Casa Los Alpes</div>
+  <ul>
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#ruta">Ruta</a></li>
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#presupuesto">Presupuesto</a></li>
+    <li><a href="#entregables">Entregables</a></li>
+    <li><a href="#conclusiones">Conclusiones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content fade-up">
+      <div class="hero-logo-wrap">
+        <img src="imagenes alpes/alpes.jpeg" alt="Club Casa Los Alpes" style="height:190px; width:190px; border-radius:50%; box-shadow:0 12px 40px rgba(0,0,0,0.5); padding:6px; object-fit:cover; background:white;" />
+      </div>
+    <div class="hero-tag">Sevilla, Valle del Cauca · Desde 2000</div>
+    <h1 class="hero-title">Club Casa <span>Los Alpes</span></h1>
+    <div class="hero-subtitle">Gastronomía · Tradición · Excelencia</div>
+    <p class="hero-desc">Restaurante con más de 20 años de trayectoria en Sevilla. Un espacio de sabor auténtico, servicio cálido y compromiso con nuestra comunidad.</p>
+    <div class="hero-btns">
+      <a href="#historia" class="btn-primary">Nuestra Historia</a>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia" style="overflow:hidden;">
+  <div class="section-inner">
+    <div class="section-tag">Proyecto de Consultoría · 2026</div>
+    <h2 class="section-title" style="margin-bottom:0.6rem;">Historia del Club</h2>
+    <div class="section-line" style="margin-bottom:1.4rem;"></div>
+    <div class="historia-intro" style="gap:2rem; margin-bottom:1.5rem;">
+  <div class="historia-logo-wrap">
+    <img src="imagenes alpes/Historia.jpeg" alt="Club Casa Los Alpes" 
+         style="width:100%; height:260px; object-fit:cover; display:block;" />
+  </div>
+  <div class="historia-intro-text">
+        <h3 style="font-size:1.35rem; margin-bottom:0.7rem;">Restaurante con más de 20 años de trayectoria</h3>
+        <p style="margin-bottom:0.7rem; font-size:1.05rem; line-height:1.8;">Fundado en el año 2000, Club Casa Los Alpes nació para preservar la identidad cultural de Sevilla. Desde una imponente infraestructura de casa museo colonial, este restaurante ha salvaguardado la tradición gastronómica local y cultura cafetera, transformando el pasado de la región en una experiencia viva.</p>
+      </div>
+    </div>
+
+    <!-- HITOS -->
+    <div class="hitos-wrap" style="margin-top:0;">
+      <h4 class="valores-titulo" style="margin:0 0 0.8rem; font-size:1.1rem;">Hitos del restaurante</h4>
+      <div class="hitos-grid">
+        <div class="hito-chip" style="padding:0.8rem 1rem;">
+          <div class="hito-year" style="font-size:1.4rem;">2000</div>
+          <p style="font-size:0.82rem;">Fundación del Club Casa Los Alpes en Sevilla</p>
+        </div>
+        <div class="hito-chip" style="padding:0.8rem 1rem;">
+          <div class="hito-year" style="font-size:1.4rem;">2010</div>
+          <p style="font-size:0.82rem;">Primeros contratos institucionales con entidades públicas</p>
+        </div>
+        <div class="hito-chip" style="padding:0.8rem 1rem;">
+          <div class="hito-year" style="font-size:1.4rem;">2018</div>
+          <p style="font-size:0.82rem;">Consolidación como referente gastronómico local</p>
+        </div>
+        <div class="hito-chip" style="padding:0.8rem 1rem;">
+          <div class="hito-year" style="font-size:1.4rem;">2026</div>
+          <p style="font-size:0.82rem;">Proceso de fortalecimiento organizacional con Performance People</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="section-inner">
+    <div class="section-tag">Club Casa Los Alpes · Nuestro Equipo</div>
+    <h2 class="section-title" style="color:var(--arena-claro);">Nuestro Equipo</h2>
+    <div class="section-line"></div>
+    <!-- CONTENEDOR PRINCIPAL: tarjetas arriba + organigrama abajo -->
+    <div style="display: flex; flex-direction: column; gap: 2rem; margin-top: 2.5rem;">
+
+      <!-- FILA SUPERIOR: 8 tarjetas en 2 filas de 4 -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-content: start;">
+
+        <!-- CLARA — Administradora -->
+        <div class="team-card" style="border: 1px solid var(--tierra-calido); background: rgba(193,127,74,0.12);">
+          <div class="team-avatar" style="background: linear-gradient(135deg, #8B5E3C, #C17F4A); width:46px; height:46px; font-size:1rem;"><img src="imagenes alpes/Clarita.jpeg" alt="Clara Cecilia Jaramillo"></div>
+          <h4 style="font-size:1.1rem;">Clara Cecilia Jaramillo</h4>
+          <div class="role">Administradora</div>
+        </div>
+
+        <!-- VIVIANA -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/viviana martinez.jpeg" alt="Viviana"></div>
+          <h4>Magda Viviana Martinez</h4>
+          <div class="role">Personal de Salón</div>
+        </div>
+
+        <!-- ÓSCAR -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/oscar buitrago.jpeg" alt="Óscar"></div>
+          <h4>Oscar Buitrago</h4>
+          <div class="role">Personal de Salón</div>
+        </div>
+
+        <!-- SOL -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/Marisol oyola.jpeg" alt="Marisol Olaya"></div>
+          <h4>Marisol Olaya</h4>
+          <div class="role">Personal de Salón</div>
+        </div>
+
+        <!-- LUNA -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/luna ruiz.jpeg" alt="Salón Luna"></div>
+          <h4>Luna Ruiz</h4>
+          <div class="role">Personal de Salón</div>
+        </div>
+
+        <!-- COCINERA 1 -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/luz adriana soto.jpeg" alt="Cocinera 1"></div>
+          <h4>Luz Adriana Soto </h4>
+          <div class="role">Personal de Cocina</div>
+        </div>
+
+        <!-- COCINERA 2 -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/zorayda toro.jpeg" alt="Cocinera 2"></div>
+          <h4>Zoraida Toro</h4>
+          <div class="role">Personal de Cocina</div>
+        </div>
+
+        <!-- COCINERA 3 -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/Marta trejos.jpeg" alt="Cocinera 3"></div>
+          <h4>Martha Trejos</h4>
+          <div class="role">Personal de Cocina</div>
+        </div>
+
+        <!-- COCINERA 4 -->
+        <div class="team-card">
+          <div class="team-avatar"><img src="imagenes alpes/sandra patiño.jpeg" alt="Cocinera 4"></div>
+          <h4>Sandra Patiño</h4>
+          <div class="role">Personal de Cocina</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RUTA DE INTERVENCIÓN -->
+<section id="ruta">
+  <div class="section-inner">
+    <div class="section-tag">ISO 20700 · Ruta de Intervención del Equipo Consultor</div>
+    <h2 class="section-title">Ruta de Intervención</h2>
+    <div class="section-line"></div>
+    <div class="ruta-header">
+      <div class="ruta-img-circles">
+        <div class="ruta-circle c1">🗓️</div>
+        <div class="ruta-circle c2">🔍</div>
+        <div class="ruta-circle c3">✅</div>
+      </div>
+      <p class="ruta-header-text">Cinco fases estructuradas bajo la norma ISO 20700, que guiaron el proceso de consultoría desde el primer contacto hasta la entrega formal de resultados al Club Casa Los Alpes.</p>
+    </div>
+    <div class="fases-wrap">
+      <div class="fase">
+        <div class="fase-icon-circle"><img src="imagenes alpes/RI (1).jpeg" alt="Fase 01"></div>
+        <div class="fase-num">01</div>
+        <h4>Acercamiento inicial</h4>
+        <p>Reunión con la administradora, levantamiento de expectativas y firma del acta de entendimiento.</p>
+        <div class="fecha">18 Mar 2026</div>
+      </div>
+      <div class="fase">
+        <div class="fase-icon-circle"><img src="imagenes alpes/RI (2).jpeg" alt="Fase 02"></div>
+        <div class="fase-num">02</div>
+        <h4>Diagnóstico</h4>
+        <p>Entrevistas semiestructuradas, revisión documental y análisis DOFA, EFI, EFE y matriz Vester.</p>
+        <div class="fecha">20 Mar – 04 Abr</div>
+      </div>
+      <div class="fase">
+        <div class="fase-icon-circle"><img src="imagenes alpes/RI (3).jpeg" alt="Fase 03"></div>
+        <div class="fase-num">03</div>
+        <h4>Sensibilización y análisis</h4>
+        <p>Actividad con colaboradores para recolección de insights y priorización participativa de problemáticas.</p>
+        <div class="fecha">07 – 18 Abr</div>
+      </div>
+      <div class="fase">
+        <div class="fase-icon-circle"><img src="imagenes alpes/RI (4).jpeg" alt="Fase 04"></div>
+        <div class="fase-num">04</div>
+        <h4>Diseño de propuestas</h4>
+        <p>Formulación del direccionamiento estratégico, estrategias de comunicación interna y rutas de mejora operativa.</p>
+        <div class="fecha">21 Abr – 09 May</div>
+      </div>
+      <div class="fase">
+        <div class="fase-icon-circle"><img src="imagenes alpes/RI (5).jpeg" alt="Fase 05"></div>
+        <div class="fase-num">05</div>
+        <h4>Cierre</h4>
+        <p>Elaboración del informe final y presentación ejecutiva al cliente.</p>
+        <div class="fecha">19 – 26 May 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO PRELIMINAR -->
+<section id="diagnostico" style="background:linear-gradient(160deg, var(--tierra-oscuro) 0%, #4A2E1E 100%); padding:0; overflow:hidden; height:100vh; display:flex; flex-direction:column;">
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; flex:1; height:calc(100vh - 64px);">
+
+    <!-- COLUMNA IZQUIERDA: imagen de fondo con texto encima -->
+    <div style="position:relative; overflow:hidden;">
+      <img src="imagenes alpes/Diagnostico.jpeg"
+           alt="Club Casa Los Alpes"
+           style="width:100%; height:100%; object-fit:cover; display:block; mix-blend-mode:luminosity; opacity:0.45; position:absolute; inset:0;" />
+      <div style="position:absolute; inset:0; background:linear-gradient(160deg, rgba(44,26,14,0.82) 0%, rgba(74,46,30,0.78) 100%);"></div>
+      <div style="position:absolute; top:-50px; left:-50px; width:200px; height:200px; border-radius:50%; border:40px solid rgba(255,255,255,0.04); pointer-events:none;"></div>
+      <!-- Texto superpuesto -->
+      <div style="position:relative; z-index:1; height:100%; display:flex; flex-direction:column; justify-content:center; padding:2.5rem 2.8rem;">
+        <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.4rem;">Basado en ISO 20700 · Análisis Situacional</div>
+        <h2 style="font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:700; color:var(--arena-claro); margin-bottom:0.7rem; line-height:1.1;">Diagnóstico</h2>
+        <div style="width:50px; height:3px; background:linear-gradient(to right, var(--tierra-calido), var(--acento)); margin-bottom:1.2rem;"></div>
+        <p style="color:rgba(242,232,217,0.85); font-size:0.88rem; line-height:1.75; margin-bottom:1.4rem;">A partir de entrevistas semiestructuradas, observación directa, revisión documental y análisis DOFA, EFI, EFE y matriz Vester, se identificaron las principales brechas organizacionales del Club Casa Los Alpes.</p>
+        <div style="background:rgba(193,127,74,0.18); border:2px solid rgba(193,127,74,0.5); border-radius:8px; padding:1rem 1.2rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; width:4px; height:100%; background:linear-gradient(to bottom, var(--tierra-calido), var(--acento));"></div>
+          <div style="font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.4rem; padding-left:0.5rem;">⚠️ Problema Central</div>
+          <p style="color:var(--arena-claro); font-size:1rem; line-height:1.6; font-family:'Playfair Display',serif; font-weight:600; padding-left:0.5rem;">Debilidades en la cultura organizacional que afectan la organización interna y la eficiencia operativa del restaurante Club Casa Los Alpes.</p>
+        </div>
+        <div style="margin-top:1.5rem; background:rgba(255,255,255,0.08); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:0.9rem 1.2rem;">
+          <div style="font-family:'Playfair Display',serif; color:white; font-size:0.95rem; font-weight:700; margin-bottom:0.2rem;">Club Casa Los Alpes</div>
+          <div style="font-size:0.75rem; color:rgba(255,255,255,0.65);">Más de 20 años · Sevilla, Valle del Cauca</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA — hallazgos (tierra medio) -->
+    <div style="background:linear-gradient(160deg, var(--tierra-medio) 0%, #6B4828 100%); padding:2.5rem 2.8rem; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-60px; right:-60px; width:220px; height:220px; border-radius:50%; border:40px solid rgba(193,127,74,0.15); pointer-events:none;"></div>
+      <div style="position:relative; z-index:1;">
+        <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--arena-claro); font-weight:700; margin-bottom:0.4rem;">Resultados · Diagnóstico Situacional</div>
+        <h3 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.6rem; margin-bottom:1.2rem; line-height:1.2;">Hallazgos Clave</h3>
+
+        <div style="display:flex; flex-direction:column; gap:0.7rem;">
+
+          <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(242,232,217,0.3); border-radius:8px; padding:0.85rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:background 0.3s;" onmouseover="this.style.background='rgba(193,127,74,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+            <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--arena-claro); line-height:1; flex-shrink:0; opacity:0.75;">01</div>
+            <h4 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.05rem; line-height:1.35;">Estructura organizacional Informal</h4>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(242,232,217,0.3); border-radius:8px; padding:0.85rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:background 0.3s;" onmouseover="this.style.background='rgba(193,127,74,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+            <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--arena-claro); line-height:1; flex-shrink:0; opacity:0.75;">02</div>
+            <h4 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.05rem; line-height:1.35;">Liderazgo centralizado</h4>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(242,232,217,0.3); border-radius:8px; padding:0.85rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:background 0.3s;" onmouseover="this.style.background='rgba(193,127,74,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+            <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--arena-claro); line-height:1; flex-shrink:0; opacity:0.75;">03</div>
+            <h4 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.05rem; line-height:1.35;">Comunicación interna deficiente</h4>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(242,232,217,0.3); border-radius:8px; padding:0.85rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:background 0.3s;" onmouseover="this.style.background='rgba(193,127,74,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+            <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--arena-claro); line-height:1; flex-shrink:0; opacity:0.75;">04</div>
+            <h4 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.05rem; line-height:1.35;">Falta de estandarización de procesos</h4>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(242,232,217,0.3); border-radius:8px; padding:0.85rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:background 0.3s;" onmouseover="this.style.background='rgba(193,127,74,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+            <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--arena-claro); line-height:1; flex-shrink:0; opacity:0.75;">05</div>
+            <h4 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.05rem; line-height:1.35;">Clima laboral inestable y alta rotación del personal</h4>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROPUESTA DE MEJORA (ELIMINADA) -->
+<!-- HALLAZGOS (ELIMINADOS) -->
+
+<!-- INFORME EJECUTIVO -->
+
+
+<section id="plan">
+  <div class="section-inner">
+    <div class="section-tag">Hoja de Ruta · Acciones concretas</div>
+    <h2 class="section-title">Plan de Acción Estratégico</h2>
+    <div class="section-line"></div>
+
+    <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:1rem; margin-top:2.5rem; position:relative; z-index:1;">
+
+      <!-- Actividad 1 -->
+      <div style="background:white; border-radius:12px; box-shadow:0 6px 28px rgba(92,61,46,0.13); overflow:hidden; transition:transform 0.35s, box-shadow 0.35s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 18px 48px rgba(92,61,46,0.22)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 28px rgba(92,61,46,0.13)'">
+        <div style="position:relative; height:140px; overflow:hidden;">
+          <img src="imagenes alpes/plan (1).jpeg" style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0;" />
+          <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(44,36,24,0.65), rgba(139,94,60,0.55)); display:flex; align-items:center; justify-content:center;">
+            <div style="font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:#FFD699; line-height:1; text-shadow:0 2px 12px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.6);">01</div>
+          </div>
+        </div>
+        <div style="padding:1.2rem 1.2rem;">
+          <h4 style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.9rem; margin-bottom:0.5rem; line-height:1.3;">La Mesa Está Servida</h4>
+          <p style="color:#4A3728; font-size:0.78rem; line-height:1.55; margin-bottom:1rem;">Socializar con el equipo la misión, visión, valores, objetivos organizacionales y funciones del restaurante.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem;">
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">👤 Administradora</span>
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">⏱️ 2 semanas</span>
+          </div>
+          <div style="background:linear-gradient(135deg,rgba(193,127,74,0.1),rgba(193,127,74,0.04)); border-left:3px solid var(--tierra-calido); padding:0.6rem 0.8rem; border-radius:0 6px 6px 0; font-size:0.74rem; color:#6A4F3A; line-height:1.5; font-style:italic;">
+            <strong style="font-style:normal; color:var(--tierra-medio); font-size:0.64rem; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:0.2rem;">📈 Indicador</strong>
+            % de colaboradores que conocen y comprenden sus funciones y el direccionamiento estratégico.
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad 2 -->
+      <div style="background:white; border-radius:12px; box-shadow:0 6px 28px rgba(92,61,46,0.13); overflow:hidden; transition:transform 0.35s, box-shadow 0.35s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 18px 48px rgba(92,61,46,0.22)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 28px rgba(92,61,46,0.13)'">
+        <div style="position:relative; height:140px; overflow:hidden;">
+          <img src="imagenes alpes/plan (2).jpeg" style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0;" />
+          <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(44,36,24,0.65), rgba(139,94,60,0.55)); display:flex; align-items:center; justify-content:center;">
+            <div style="font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:#FFD699; line-height:1; text-shadow:0 2px 12px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.6);">02</div>
+          </div>
+        </div>
+        <div style="padding:1.2rem 1.2rem;">
+          <h4 style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.9rem; margin-bottom:0.5rem; line-height:1.3;">La Tertulia de los Alpes</h4>
+          <p style="color:#4A3728; font-size:0.78rem; line-height:1.55; margin-bottom:1rem;">Implementar espacios de retroalimentación quincenal y comunicación asertiva entre administración y colaboradores.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem;">
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">👥 Administradora y colaboradores</span>
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">🔁 Permanente</span>
+          </div>
+          <div style="background:linear-gradient(135deg,rgba(193,127,74,0.1),rgba(193,127,74,0.04)); border-left:3px solid var(--tierra-calido); padding:0.6rem 0.8rem; border-radius:0 6px 6px 0; font-size:0.74rem; color:#6A4F3A; line-height:1.5; font-style:italic;">
+            <strong style="font-style:normal; color:var(--tierra-medio); font-size:0.64rem; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:0.2rem;">📈 Indicador</strong>
+            Número de reuniones realizadas por mes y % de participación del personal.
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad 3 -->
+      <div style="background:white; border-radius:12px; box-shadow:0 6px 28px rgba(92,61,46,0.13); overflow:hidden; transition:transform 0.35s, box-shadow 0.35s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 18px 48px rgba(92,61,46,0.22)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 28px rgba(92,61,46,0.13)'">
+        <div style="position:relative; height:140px; overflow:hidden;">
+          <img src="imagenes alpes/plan (3).jpeg" style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0;" />
+          <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(44,36,24,0.65), rgba(139,94,60,0.55)); display:flex; align-items:center; justify-content:center;">
+            <div style="font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:#FFD699; line-height:1; text-shadow:0 2px 12px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.6);">03</div>
+          </div>
+        </div>
+        <div style="padding:1.2rem 1.2rem;">
+          <h4 style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.9rem; margin-bottom:0.5rem; line-height:1.3;">La Sancochada del Equipo</h4>
+          <p style="color:#4A3728; font-size:0.78rem; line-height:1.55; margin-bottom:1rem;">Desarrollar actividades de integración, reconocimiento e incentivos para fortalecer el trabajo en equipo y el clima organizacional.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem;">
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">👤 Administradora</span>
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">📅 Mensual</span>
+          </div>
+          <div style="background:linear-gradient(135deg,rgba(193,127,74,0.1),rgba(193,127,74,0.04)); border-left:3px solid var(--tierra-calido); padding:0.6rem 0.8rem; border-radius:0 6px 6px 0; font-size:0.74rem; color:#6A4F3A; line-height:1.5; font-style:italic;">
+            <strong style="font-style:normal; color:var(--tierra-medio); font-size:0.64rem; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:0.2rem;">📈 Indicador</strong>
+            Nivel de satisfacción laboral del personal y número de actividades realizadas.
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad 4 -->
+      <div style="background:white; border-radius:12px; box-shadow:0 6px 28px rgba(92,61,46,0.13); overflow:hidden; transition:transform 0.35s, box-shadow 0.35s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 18px 48px rgba(92,61,46,0.22)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 28px rgba(92,61,46,0.13)'">
+        <div style="position:relative; height:140px; overflow:hidden;">
+          <img src="imagenes alpes/plan (4).jpeg" style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0;" />
+          <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(44,36,24,0.65), rgba(139,94,60,0.55)); display:flex; align-items:center; justify-content:center;">
+            <div style="font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:#FFD699; line-height:1; text-shadow:0 2px 12px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.6);">04</div>
+          </div>
+        </div>
+        <div style="padding:1.2rem 1.2rem;">
+          <h4 style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.9rem; margin-bottom:0.5rem; line-height:1.3;">Cada Plato en su Lugar</h4>
+          <p style="color:#4A3728; font-size:0.78rem; line-height:1.55; margin-bottom:1rem;">Organizar la toma y entrega de comandas, distribución de tareas y coordinación entre cocina y servicio para mejorar la eficiencia operativa.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem;">
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">👥 Admin. y personal operativo</span>
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">⏱️ 2 semanas</span>
+          </div>
+          <div style="background:linear-gradient(135deg,rgba(193,127,74,0.1),rgba(193,127,74,0.04)); border-left:3px solid var(--tierra-calido); padding:0.6rem 0.8rem; border-radius:0 6px 6px 0; font-size:0.74rem; color:#6A4F3A; line-height:1.5; font-style:italic;">
+            <strong style="font-style:normal; color:var(--tierra-medio); font-size:0.64rem; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:0.2rem;">📈 Indicador</strong>
+            % de reducción de errores en pedidos y tiempo promedio de entrega del servicio.
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad 5 -->
+      <div style="background:white; border-radius:12px; box-shadow:0 6px 28px rgba(92,61,46,0.13); overflow:hidden; transition:transform 0.35s, box-shadow 0.35s;" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 18px 48px rgba(92,61,46,0.22)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 28px rgba(92,61,46,0.13)'">
+        <div style="position:relative; height:140px; overflow:hidden;">
+          <img src="imagenes alpes/plan (5).jpeg" style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0;" />
+          <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(44,36,24,0.65), rgba(90,98,53,0.55)); display:flex; align-items:center; justify-content:center;">
+            <div style="font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:#FFD699; line-height:1; text-shadow:0 2px 12px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.6);">05</div>
+          </div>
+        </div>
+        <div style="padding:1.2rem 1.2rem;">
+          <h4 style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.9rem; margin-bottom:0.5rem; line-height:1.3;">Los Alpes en Marcha</h4>
+          <p style="color:#4A3728; font-size:0.78rem; line-height:1.55; margin-bottom:1rem;">Realizar seguimiento periódico al cumplimiento de los lineamientos organizacionales y operativos propuestos para fortalecer la mejora continua.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem;">
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">👤 Administradora</span>
+            <span style="background:var(--arena-claro); border-radius:20px; padding:0.2rem 0.6rem; font-size:0.68rem; color:#5A4535; font-weight:700;">📅 Mensual</span>
+          </div>
+          <div style="background:linear-gradient(135deg,rgba(122,132,80,0.12),rgba(122,132,80,0.04)); border-left:3px solid #7A8450; padding:0.6rem 0.8rem; border-radius:0 6px 6px 0; font-size:0.74rem; color:#6A4F3A; line-height:1.5; font-style:italic;">
+            <strong style="font-style:normal; color:#7A8450; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:0.2rem;">📈 Indicador</strong>
+            % de cumplimiento de las acciones propuestas en el plan de acción.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PRESUPUESTO -->
+<section id="presupuesto" style="background: var(--blanco-roto); position:relative; background-image:url('C:\\Users\\USER\\Documents\\Programacion\\restaurante-campesino\\imagenes_platos\\Alpes\\Montañero.jpeg'); background-size:cover; background-position:center; background-attachment:fixed;">
+  <div style="position:absolute; inset:0; background:rgba(250,245,238,0.82);"></div>
+  <div class="section-inner" style="position:relative; z-index:1;">
+    <div class="section-tag">Análisis Financiero · Opciones de Inversión</div>
+    <h2 class="section-title">Presupuesto</h2>
+    <div class="section-line"></div>
+    <p style="color:#4A3728; font-size:0.98rem; line-height:1.8; max-width:700px; margin-bottom:2.5rem;">Se evaluaron cuatro opciones de solución considerando su impacto organizacional, costo estimado, tiempo de implementación, viabilidad y capacidad del cliente para ejecutarlas.</p>
+
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.88rem; box-shadow:0 6px 28px rgba(92,61,46,0.1); border-radius:8px; overflow:hidden;">
+        <thead>
+          <tr style="background:linear-gradient(135deg, var(--tierra-oscuro), var(--tierra-medio)); color:var(--arena-claro);">
+            <th style="padding:1rem 1.2rem; text-align:left; font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; border-right:1px solid rgba(255,255,255,0.1);">Opciones de solución</th>
+            <th style="padding:1rem; text-align:center; font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; border-right:1px solid rgba(255,255,255,0.1);">Impacto</th>
+            <th style="padding:1rem; text-align:center; font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; border-right:1px solid rgba(255,255,255,0.1);">Costo estimado</th>
+            <th style="padding:1rem; text-align:center; font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; border-right:1px solid rgba(255,255,255,0.1);">Tiempo estimado</th>
+            <th style="padding:1rem; text-align:center; font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; border-right:1px solid rgba(255,255,255,0.1);">Viabilidad</th>
+            <th style="padding:1rem; text-align:center; font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700;">Capacidad del cliente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:white; border-bottom:1px solid var(--arena-suave);">
+            <td style="padding:1rem 1.2rem; border-right:1px solid var(--arena-suave); color:var(--carbon); line-height:1.5;"><strong style="color:var(--tierra-oscuro);">Opción 1.</strong> Diseño de direccionamiento estratégico y estructura organizacional</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alto</span></td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728; font-weight:600;">$300.000 – $500.000 COP</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728;">1 a 2 meses</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alta</span></td>
+            <td style="padding:1rem; text-align:center;"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alta</span></td>
+          </tr>
+          <tr style="background:var(--crema); border-bottom:1px solid var(--arena-suave);">
+            <td style="padding:1rem 1.2rem; border-right:1px solid var(--arena-suave); color:var(--carbon); line-height:1.5;"><strong style="color:var(--tierra-oscuro);">Opción 2.</strong> Estrategias para el fortalecimiento de la cultura organizacional y comunicación interna</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alto</span></td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728; font-weight:600;">$400.000 – $700.000 COP</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728;">2 a 3 meses</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alta</span></td>
+            <td style="padding:1rem; text-align:center;"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alta</span></td>
+          </tr>
+          <tr style="background:white; border-bottom:1px solid var(--arena-suave);">
+            <td style="padding:1rem 1.2rem; border-right:1px solid var(--arena-suave); color:var(--carbon); line-height:1.5;"><strong style="color:var(--tierra-oscuro);">Opción 3.</strong> Optimización de procesos operativos y coordinación del servicio</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(122,132,80,0.15); color:#4A5A20; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Alto</span></td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728; font-weight:600;">$500.000 – $900.000 COP</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728;">2 a 4 meses</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(193,127,74,0.15); color:var(--tierra-medio); padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Media-Alta</span></td>
+            <td style="padding:1rem; text-align:center;"><span style="background:rgba(193,127,74,0.15); color:var(--tierra-medio); padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Media</span></td>
+          </tr>
+          <tr style="background:var(--crema);">
+            <td style="padding:1rem 1.2rem; border-right:1px solid var(--arena-suave); color:var(--carbon); line-height:1.5;"><strong style="color:var(--tierra-oscuro);">Opción 4.</strong> Reestructuración administrativa y acompañamiento externo especializado</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(92,61,46,0.12); color:var(--tierra-oscuro); padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Muy alto</span></td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728; font-weight:600;">$2.000.000 – $5.000.000 COP</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave); color:#4A3728;">6 meses o más</td>
+            <td style="padding:1rem; text-align:center; border-right:1px solid var(--arena-suave);"><span style="background:rgba(193,127,74,0.15); color:var(--tierra-medio); padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Media</span></td>
+            <td style="padding:1rem; text-align:center;"><span style="background:rgba(220,80,60,0.1); color:#8B2200; padding:0.25rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:700;">Baja</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div><!-- cierre overlay -->
+</section>
+
+
+<!-- ENTREGABLES -->
+<section id="entregables" style="background:#ffffff;">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--tierra-calido);">Resultados Formales · Consultoría Organizacional</div>
+    <h2 class="section-title" style="color:var(--tierra-oscuro);">Entregables de la Consultoría</h2>
+    <div class="section-line"></div>
+    <p style="color:#4A3728; font-size:0.98rem; line-height:1.8; max-width:700px; margin-bottom:3rem;">Estos son los documentos y propuestas formales construidos y entregados al Club Casa Los Alpes como resultado del proceso de consultoría organizacional.</p>
+
+    <div style="display:flex; flex-direction:column; gap:2rem;">
+
+      <!-- Entregable 01 -->
+      <div style="background:var(--crema); border:1px solid rgba(193,127,74,0.3); border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(92,61,46,0.1);">
+        <div style="background:linear-gradient(135deg,var(--tierra-oscuro),var(--tierra-medio)); padding:1.4rem 2rem; border-bottom:1px solid rgba(193,127,74,0.2); display:flex; align-items:center; gap:1.2rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--tierra-calido); line-height:1; flex-shrink:0; opacity:0.85;">01</div>
+          <div>
+            <div style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.3rem;">Entregable</div>
+            <h3 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.15rem; line-height:1.3;">Direccionamiento Estratégico — Misión, Visión y Valores</h3>
+          </div>
+        </div>
+        <div style="padding:1.6rem 2rem 2rem;">
+          <p style="color:#4A3728; font-size:0.9rem; line-height:1.75; margin-bottom:2rem;">Formulación participativa de la misión, visión y valores corporativos del Club Casa Los Alpes, construidos junto a la administradora y socializados con el equipo. Constituyen el norte estratégico de la organización hacia 2035.</p>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:2rem;">
+            <!-- Misión -->
+            <div style="background:rgba(193,127,74,0.1); border:1px solid rgba(193,127,74,0.3); border-radius:8px; padding:1.4rem 1.6rem;">
+              <div style="font-size:1.6rem; margin-bottom:0.5rem;">🎯</div>
+              <div style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.3rem;">Misión</div>
+              <div style="font-size:0.72rem; color:#7A6A5A; margin-bottom:0.8rem; font-style:italic;">¿Quiénes somos hoy?</div>
+              <p style="color:#4A3728; font-size:0.85rem; line-height:1.7;">Brindar experiencias gastronómicas y culturales a clientes locales y turistas, mediante la oferta de platos típicos tradicionales y un servicio de calidad en un ambiente con identidad colonial, donde Club Casa Los Alpes se diferencia por su trayectoria y enfoque turístico, promoviendo valores como el respeto, el compromiso y el trabajo en equipo, contribuyendo al desarrollo local y al bienestar de sus colaboradores.</p>
+            </div>
+            <!-- Visión -->
+            <div style="background:rgba(122,132,80,0.08); border:1px solid rgba(122,132,80,0.25); border-radius:8px; padding:1.4rem 1.6rem;">
+              <div style="font-size:1.6rem; margin-bottom:0.5rem;">🌟</div>
+              <div style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--verde-oliva); font-weight:700; margin-bottom:0.3rem;">Visión 2035</div>
+              <div style="font-size:0.72rem; color:#7A6A5A; margin-bottom:0.8rem; font-style:italic;">¿A dónde vamos?</div>
+              <p style="color:#4A3728; font-size:0.85rem; line-height:1.7;">Para 2035, ser reconocidos como el principal referente gastronómico y cultural del Eje Cafetero, destacándonos por la excelencia en el servicio, la solidez de nuestro equipo humano y la preservación de la identidad cultural y arquitectónica que nos distingue.</p>
+            </div>
+          </div>
+
+          <!-- Valores -->
+          <div>
+            <div style="font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:1rem;">💎 Valores Corporativos</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:0.8rem;">
+              <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+                <div style="font-size:1.4rem; margin-bottom:0.4rem;">🤝</div>
+                <div style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;">Calidez</div>
+                <p style="font-size:0.75rem; color:#7A6A5A; line-height:1.5;">Trato cercano y humano con clientes y colaboradores en cada interacción.</p>
+              </div>
+              <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+                <div style="font-size:1.4rem; margin-bottom:0.4rem;">⭐</div>
+                <div style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;">Calidad</div>
+                <p style="font-size:0.75rem; color:#7A6A5A; line-height:1.5;">Compromiso con la excelencia en cada plato, cada servicio y cada detalle.</p>
+              </div>
+              <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+                <div style="font-size:1.4rem; margin-bottom:0.4rem;">🌱</div>
+                <div style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;">Autenticidad</div>
+                <p style="font-size:0.75rem; color:#7A6A5A; line-height:1.5;">Fidelidad a la tradición gastronómica de Sevilla y a nuestra identidad regional.</p>
+              </div>
+              <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+                <div style="font-size:1.4rem; margin-bottom:0.4rem;">💪</div>
+                <div style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;">Compromiso</div>
+                <p style="font-size:0.75rem; color:#7A6A5A; line-height:1.5;">Responsabilidad con el bienestar del equipo, los clientes y la comunidad.</p>
+              </div>
+              <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+                <div style="font-size:1.4rem; margin-bottom:0.4rem;">🔄</div>
+                <div style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;">Mejora continua</div>
+                <p style="font-size:0.75rem; color:#7A6A5A; line-height:1.5;">Apertura al aprendizaje y disposición para crecer como organización.</p>
+              </div>
+              <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+                <div style="font-size:1.4rem; margin-bottom:0.4rem;">🤲</div>
+                <div style="font-family:'Playfair Display',serif; color:var(--tierra-oscuro); font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;">Trabajo en equipo</div>
+                <p style="font-size:0.75rem; color:#7A6A5A; line-height:1.5;">Colaboración como base del buen servicio y la convivencia laboral.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entregable 02 -->
+      <div style="background:var(--crema); border:1px solid rgba(193,127,74,0.3); border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(92,61,46,0.1);">
+        <div style="background:linear-gradient(135deg,var(--tierra-oscuro),var(--tierra-medio)); padding:1.4rem 2rem; border-bottom:1px solid rgba(193,127,74,0.2); display:flex; align-items:center; gap:1.2rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--tierra-calido); line-height:1; flex-shrink:0; opacity:0.85;">02</div>
+          <div>
+            <div style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.3rem;">Entregable</div>
+            <h3 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.15rem; line-height:1.3;">Organigrama Funcional</h3>
+          </div>
+        </div>
+        <div style="padding:1.6rem 2rem 2rem;">
+          <p style="color:#4A3728; font-size:0.9rem; line-height:1.75; margin-bottom:1.8rem;">Estructura organizacional formal del Club Casa Los Alpes, diseñada para reflejar la jerarquía real del equipo y facilitar la distribución de responsabilidades entre cocina, salón y administración.</p>
+          <!-- Organigrama: imagen desde Drive -->
+          <div style="display:flex; justify-content:center;">
+            <img src="imagenes alpes/organigrama.jpeg" alt="Organigrama Club Casa Los Alpes"
+                 style="max-width:70%; border-radius:8px; box-shadow:0 4px 16px rgba(92,61,46,0.12);" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Entregable 03 -->
+      <div style="background:var(--crema); border:1px solid rgba(193,127,74,0.3); border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(92,61,46,0.1);">
+        <div style="background:linear-gradient(135deg,var(--tierra-oscuro),var(--tierra-medio)); padding:1.4rem 2rem; border-bottom:1px solid rgba(193,127,74,0.2); display:flex; align-items:center; gap:1.2rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--tierra-calido); line-height:1; flex-shrink:0; opacity:0.85;">03</div>
+          <div>
+            <div style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.3rem;">Entregable</div>
+            <h3 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.15rem; line-height:1.3;">Plan de Acción Estratégico — 5 Actividades</h3>
+          </div>
+        </div>
+        <div style="padding:1.6rem 2rem 2rem;">
+          <p style="color:#4A3728; font-size:0.9rem; line-height:1.75; margin-bottom:1.5rem;">Hoja de ruta con cinco actividades concretas y medibles para transformar la cultura y operación del Club: socialización estratégica, tertulias de retroalimentación, integración de equipo, estandarización de procesos y seguimiento continuo.</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <span style="background:rgba(193,127,74,0.1); border:1px solid rgba(193,127,74,0.3); border-radius:20px; padding:0.4rem 1rem; font-size:0.8rem; color:var(--tierra-medio); font-weight:700;">📌 5 Actividades</span>
+            <span style="background:rgba(193,127,74,0.1); border:1px solid rgba(193,127,74,0.3); border-radius:20px; padding:0.4rem 1rem; font-size:0.8rem; color:var(--tierra-medio); font-weight:700;">📈 KPIs por actividad</span>
+            <span style="background:rgba(193,127,74,0.1); border:1px solid rgba(193,127,74,0.3); border-radius:20px; padding:0.4rem 1rem; font-size:0.8rem; color:var(--tierra-medio); font-weight:700;">⏱️ Tiempos y responsables</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entregable 04 -->
+      <div style="background:var(--crema); border:1px solid rgba(193,127,74,0.3); border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(92,61,46,0.1);">
+        <div style="background:linear-gradient(135deg,var(--tierra-oscuro),var(--tierra-medio)); padding:1.4rem 2rem; border-bottom:1px solid rgba(193,127,74,0.2); display:flex; align-items:center; gap:1.2rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--tierra-calido); line-height:1; flex-shrink:0; opacity:0.85;">04</div>
+          <div>
+            <div style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.3rem;">Entregable Final</div>
+            <h3 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.15rem; line-height:1.3;">Informe Ejecutivo</h3>
+          </div>
+        </div>
+        <div style="padding:1.6rem 2rem 2rem;">
+          <p style="color:#4A3728; font-size:0.9rem; line-height:1.75; margin-bottom:1.5rem;">Documento integral que consolida los resultados del proceso de consultoría: diagnóstico situacional, hallazgos clave, propuestas de mejora y plan de acción. Entregado formalmente a la administradora del Club Casa Los Alpes como cierre del proceso bajo los lineamientos de la norma ISO 20700.</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.8rem;">
+            <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:6px; padding:0.9rem 1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+              <div style="font-size:1.2rem; margin-bottom:0.3rem;">🔍</div>
+              <div style="font-size:0.78rem; color:var(--tierra-oscuro); font-weight:700;">Diagnóstico situacional</div>
+            </div>
+            <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:6px; padding:0.9rem 1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+              <div style="font-size:1.2rem; margin-bottom:0.3rem;">💡</div>
+              <div style="font-size:0.78rem; color:var(--tierra-oscuro); font-weight:700;">Propuestas de mejora</div>
+            </div>
+            <div style="background:white; border:1px solid rgba(193,127,74,0.2); border-radius:6px; padding:0.9rem 1rem; text-align:center; box-shadow:0 2px 8px rgba(92,61,46,0.06);">
+              <div style="font-size:1.2rem; margin-bottom:0.3rem;">🗺️</div>
+              <div style="font-size:0.78rem; color:var(--tierra-oscuro); font-weight:700;">Plan de acción estratégico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones" style="background:linear-gradient(170deg, var(--blanco-roto) 60%, var(--arena-suave) 100%); position:relative; overflow:hidden;">
+  <div style="position:absolute; top:-80px; right:-80px; width:320px; height:320px; border-radius:50%; border:55px solid rgba(193,127,74,0.07); pointer-events:none;"></div>
+  <div style="position:absolute; bottom:-50px; left:-50px; width:220px; height:220px; border-radius:50%; border:35px solid rgba(92,61,46,0.05); pointer-events:none;"></div>
+  <div class="section-inner" style="position:relative; z-index:1;">
+    <div class="section-tag">Cierre del Proceso · Mayo 2026</div>
+    <h2 class="section-title">Conclusiones y Recomendaciones</h2>
+    <div class="section-line"></div>
+    <p style="color:#4A3728; font-size:0.98rem; line-height:1.85; max-width:750px; margin-bottom:3rem;">Más allá de los hallazgos técnicos, la consultoría dejó aprendizajes profundos sobre la realidad humana y económica del restaurante. Estas son las reflexiones que trascienden el diagnóstico y apuntan al futuro.</p>
+
+    <!-- KPIs DE ÉXITO -->
+    <div class="section-tag" style="margin-bottom:0.5rem;">Indicadores de Éxito</div>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--tierra-oscuro); margin-bottom:0.6rem;">Resultados de la Consultoría</h3>
+    <div class="section-line" style="margin-bottom:2rem;"></div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:1.5rem;">
+
+      <!-- KPI 1: Actividades -->
+      <div style="background:linear-gradient(160deg, var(--tierra-oscuro) 0%, #3D2A1E 100%); border-radius:14px; padding:1.8rem; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-20px; right:-20px; width:100px; height:100px; border-radius:50%; background:rgba(193,127,74,0.08);"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+          <div>
+            <div style="font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.4rem;">Indicador de Éxito</div>
+            <div style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:0.9rem; font-weight:700; line-height:1.3; max-width:160px;">Actividades de la Consultoría</div>
+          </div>
+          <div style="background:rgba(193,127,74,0.2); border:1px solid rgba(193,127,74,0.4); border-radius:20px; padding:0.25rem 0.8rem; font-size:0.68rem; color:var(--tierra-calido); font-weight:700; white-space:nowrap;">↗ En proceso</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1.2rem; margin-bottom:1rem;">
+          <div style="width:80px; height:80px; flex-shrink:0; position:relative;">
+            <svg viewBox="0 0 36 36" style="width:80px; height:80px; transform:rotate(-90deg);">
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/>
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--tierra-calido)" stroke-width="3" stroke-dasharray="80 100" stroke-linecap="round" class="kpi-circle" data-val="80"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:white; line-height:1;" class="kpi-num" data-target="80">80%</div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:rgba(242,232,217,0.65); line-height:1.6; margin-bottom:1.2rem;">Cumplimiento del 100% de las actividades planteadas dentro del alcance de la consultoría</p>
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.4rem;">
+          <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.72rem; color:rgba(242,232,217,0.5);">
+            <div style="width:10px; height:10px; background:var(--tierra-calido); border-radius:2px;"></div> Realizadas (80%)
+          </div>
+          <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.72rem; color:rgba(242,232,217,0.5);">
+            <div style="width:10px; height:10px; background:rgba(255,255,255,0.2); border-radius:2px;"></div> Pendientes (20%)
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08); border-radius:20px; height:8px; overflow:hidden; margin-top:0.8rem;">
+          <div style="background:linear-gradient(to right, var(--tierra-calido), var(--acento)); height:100%; border-radius:20px; width:0%; transition:width 1.5s ease;" class="kpi-bar" data-width="80"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:rgba(242,232,217,0.4); margin-top:0.4rem;">
+          <span>0%</span><span>80%</span><span>100%</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Entregables -->
+      <div style="background:linear-gradient(160deg, var(--tierra-oscuro) 0%, #3D2A1E 100%); border-radius:14px; padding:1.8rem; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-20px; right:-20px; width:100px; height:100px; border-radius:50%; background:rgba(193,127,74,0.08);"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+          <div>
+            <div style="font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.4rem;">Indicador de Éxito</div>
+            <div style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:0.9rem; font-weight:700; line-height:1.3; max-width:180px;">Entrega de Propuestas Organizacionales</div>
+          </div>
+          <div style="background:rgba(122,192,80,0.2); border:1px solid rgba(122,192,80,0.4); border-radius:20px; padding:0.25rem 0.8rem; font-size:0.68rem; color:#90D060; font-weight:700; white-space:nowrap;">✓ Completado</div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:white; line-height:1; margin-bottom:0.3rem;" class="kpi-num" data-target="100">100%</div>
+        </div>
+        <p style="font-size:0.8rem; color:rgba(242,232,217,0.65); line-height:1.6; margin-bottom:1.2rem;">Elaboración y entrega del direccionamiento estratégico y propuestas organizacionales al cliente</p>
+        <!-- Barras de entregables -->
+        <div style="display:flex; align-items:flex-end; gap:0.4rem; height:60px; margin-bottom:0.8rem;">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.3rem;">
+            <div style="width:100%; background:var(--tierra-calido); border-radius:3px 3px 0 0; height:0; transition:height 1s ease 0.1s;" class="kpi-bar-v" data-height="60"></div>
+            <div style="font-size:0.58rem; color:rgba(242,232,217,0.45); text-align:center; line-height:1.2;">Misión / Visión</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.3rem;">
+            <div style="width:100%; background:var(--tierra-calido); border-radius:3px 3px 0 0; height:0; transition:height 1s ease 0.2s;" class="kpi-bar-v" data-height="60"></div>
+            <div style="font-size:0.58rem; color:rgba(242,232,217,0.45); text-align:center; line-height:1.2;">Valores</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.3rem;">
+            <div style="width:100%; background:var(--tierra-calido); border-radius:3px 3px 0 0; height:0; transition:height 1s ease 0.3s;" class="kpi-bar-v" data-height="60"></div>
+            <div style="font-size:0.58rem; color:rgba(242,232,217,0.45); text-align:center; line-height:1.2;">Organigrama</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.3rem;">
+            <div style="width:100%; background:var(--tierra-calido); border-radius:3px 3px 0 0; height:0; transition:height 1s ease 0.4s;" class="kpi-bar-v" data-height="60"></div>
+            <div style="font-size:0.58rem; color:rgba(242,232,217,0.45); text-align:center; line-height:1.2;">Plan de acción</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08); border-radius:20px; height:8px; overflow:hidden;">
+          <div style="background:linear-gradient(to right, var(--tierra-calido), var(--acento)); height:100%; border-radius:20px; width:0%; transition:width 1.5s ease;" class="kpi-bar" data-width="100"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:rgba(242,232,217,0.4); margin-top:0.4rem;">
+          <span>0%</span><span style="font-weight:700; color:var(--tierra-calido);">Entregado</span><span>100%</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: Participación -->
+      <div style="background:linear-gradient(160deg, var(--tierra-oscuro) 0%, #3D2A1E 100%); border-radius:14px; padding:1.8rem; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-20px; right:-20px; width:100px; height:100px; border-radius:50%; background:rgba(193,127,74,0.08);"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+          <div>
+            <div style="font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.4rem;">Indicador de Éxito</div>
+            <div style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:0.9rem; font-weight:700; line-height:1.3; max-width:180px;">Participación en Espacios de Diagnóstico</div>
+          </div>
+          <div style="background:rgba(193,127,74,0.2); border:1px solid rgba(193,127,74,0.4); border-radius:20px; padding:0.25rem 0.8rem; font-size:0.68rem; color:var(--tierra-calido); font-weight:700; white-space:nowrap;">↗ En proceso</div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <div style="font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:white; line-height:1; margin-bottom:0.3rem;" class="kpi-num" data-target="70">70%</div>
+        </div>
+        <p style="font-size:0.8rem; color:rgba(242,232,217,0.65); line-height:1.6; margin-bottom:1.2rem;">Participación de la administradora y colaboradores en los espacios de diagnóstico, socialización y retroalimentación</p>
+        <!-- Mini línea de tendencia SVG -->
+        <svg viewBox="0 0 200 50" style="width:100%; height:50px; margin-bottom:0.8rem;" preserveAspectRatio="none">
+          <polyline points="0,40 40,35 80,28 120,20 160,15 200,22" fill="none" stroke="rgba(193,127,74,0.3)" stroke-width="2"/>
+          <polyline points="0,45 40,42 80,38 120,32 160,30 200,36" fill="none" stroke="var(--tierra-calido)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="0" cy="40" r="3" fill="rgba(193,127,74,0.4)"/>
+          <circle cx="40" cy="35" r="3" fill="rgba(193,127,74,0.4)"/>
+          <circle cx="80" cy="28" r="3" fill="rgba(193,127,74,0.4)"/>
+          <circle cx="120" cy="20" r="3" fill="rgba(193,127,74,0.4)"/>
+          <circle cx="160" cy="15" r="3" fill="rgba(193,127,74,0.4)"/>
+          <circle cx="200" cy="22" r="3" fill="rgba(193,127,74,0.4)"/>
+          <circle cx="0" cy="45" r="3" fill="var(--tierra-calido)"/>
+          <circle cx="40" cy="42" r="3" fill="var(--tierra-calido)"/>
+          <circle cx="80" cy="38" r="3" fill="var(--tierra-calido)"/>
+          <circle cx="120" cy="32" r="3" fill="var(--tierra-calido)"/>
+          <circle cx="160" cy="30" r="3" fill="var(--tierra-calido)"/>
+          <circle cx="200" cy="36" r="3" fill="var(--tierra-calido)"/>
+        </svg>
+        <div style="display:flex; gap:1.2rem; margin-bottom:0.8rem;">
+          <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.72rem; color:rgba(242,232,217,0.5);">
+            <div style="width:14px; height:3px; background:rgba(193,127,74,0.4); border-radius:2px;"></div> Administradora
+          </div>
+          <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.72rem; color:rgba(242,232,217,0.5);">
+            <div style="width:14px; height:3px; background:var(--tierra-calido); border-radius:2px;"></div> Colaboradores
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08); border-radius:20px; height:8px; overflow:hidden;">
+          <div style="background:linear-gradient(to right, var(--tierra-calido), var(--acento)); height:100%; border-radius:20px; width:0%; transition:width 1.5s ease;" class="kpi-bar" data-width="70"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:rgba(242,232,217,0.4); margin-top:0.4rem;">
+          <span>0%</span><span>70%</span><span>100%</span>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+    <!-- CONCLUSIÓN + LLAMADO A LA ACCIÓN — lado a lado -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2rem; margin-bottom:1.5rem; align-items:stretch;">
+
+      <!-- Tarjeta 1: La resistencia al cambio -->
+      <div style="background:white; border-left:4px solid var(--tierra-calido); padding:1.2rem 1.4rem; box-shadow:0 4px 16px rgba(92,61,46,0.08); border-radius:0 6px 6px 0;">
+        <h4 style="font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--tierra-oscuro); margin-bottom:0.5rem; line-height:1.3;">La resistencia al cambio es el verdadero reto</h4>
+        <p style="font-size:0.82rem; color:#5A4535; line-height:1.65;">Las herramientas entregadas —misión, visión, organigrama, protocolos— son solo el inicio. La diferencia esta vez estará en el seguimiento: un plan sin revisión periódica se convierte en papel. Se recomienda agendar la primera reunión de seguimiento en las próximas dos semanas.</p>
+      </div>
+
+      <!-- Tarjeta 2: Llamado a la acción -->
+      <div style="background:linear-gradient(135deg, var(--tierra-oscuro), var(--tierra-medio)); border-radius:8px; padding:1.2rem 1.4rem;">
+        <div style="font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700; margin-bottom:0.4rem;">Próximo Paso</div>
+        <h3 style="font-family:'Playfair Display',serif; color:var(--arena-claro); font-size:1.05rem; line-height:1.25; margin-bottom:0.5rem;">El momento de actuar es ahora</h3>
+        <p style="color:rgba(242,232,217,0.8); font-size:0.82rem; line-height:1.6; margin-bottom:0.8rem;">Las propuestas son viables, el equipo está listo y los recursos existen. La única variable que falta es la decisión. <strong style="color:var(--tierra-calido);">Agenda hoy tu primera reunión de seguimiento.</strong></p>
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+          <div style="background:rgba(255,255,255,0.08); border-radius:6px; padding:0.45rem 0.8rem; display:flex; align-items:center; gap:0.6rem; font-size:0.75rem; color:var(--arena-claro);">
+            <span style="color:var(--tierra-calido); font-weight:700; font-size:0.65rem; text-transform:uppercase; min-width:52px;">Semana 1</span> Socializar el direccionamiento al equipo
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border-radius:6px; padding:0.45rem 0.8rem; display:flex; align-items:center; gap:0.6rem; font-size:0.75rem; color:var(--arena-claro);">
+            <span style="color:var(--tierra-calido); font-weight:700; font-size:0.65rem; text-transform:uppercase; min-width:52px;">Semana 2</span> Instalar tablero de comandas y protocolos
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border-radius:6px; padding:0.45rem 0.8rem; display:flex; align-items:center; gap:0.6rem; font-size:0.75rem; color:var(--arena-claro);">
+            <span style="color:var(--tierra-calido); font-weight:700; font-size:0.65rem; text-transform:uppercase; min-width:52px;">Mes 1</span> Primera tertulia quincenal de equipo
+          </div>
+        </div>
+      </div>
+
+    </div><!-- fin grid lado a lado -->
+
+    <!-- FRASE DE IMPACTO FINAL -->
+    <div style="text-align:center; padding:2rem 1rem 0.5rem;">
+      <div style="display:inline-block; width:50px; height:3px; background:linear-gradient(to right, var(--tierra-calido), var(--acento)); margin-bottom:1.2rem;"></div>
+      <blockquote style="font-family:'Playfair Display',serif; font-size:clamp(1.1rem,2.5vw,1.7rem); color:var(--tierra-oscuro); line-height:1.45; font-weight:700; max-width:720px; margin:0 auto; font-style:italic;">
+        "Club Casa Los Alpes ya tiene la raíz más fuerte que nunca — ahora es el momento de florecer."
+      </blockquote>
+      <p style="margin-top:1rem; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--tierra-calido); font-weight:700;">Performance People · Universidad del Valle · 2026</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// Animar KPIs cuando entran en pantalla
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Barras horizontales
+        entry.target.querySelectorAll('.kpi-bar').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        // Barras verticales
+        entry.target.querySelectorAll('.kpi-bar-v').forEach(bar => {
+          bar.style.height = bar.dataset.height + 'px';
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('#conclusiones > div.section-inner').forEach(el => observer.observe(el));
+})();
+</script>
+
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="section-tag">Club Casa Los Alpes</div>
+    <h2 class="section-title">Contáctenos</h2>
+    <div class="section-line" style="margin: 0 auto 1.5rem;"></div>
+    <p class="contacto-text">Club Casa Los Alpes — gastronomía auténtica al servicio de Sevilla y el Valle del Cauca.</p>
+    <div class="contacto-info">
+      <div class="contacto-chip">
+        <div class="ci-icon">📍</div>
+        <strong>Ubicación</strong>
+        <p>Sevilla, Valle del Cauca Cra. 49 #49-28</p>
+      </div>
+      <div class="contacto-chip">
+        <div class="ci-icon">💬</div>
+        <strong>WhatsApp</strong>
+        <p><a href="https://www.google.com/url?sa=t&source=web&rct=j&url=https://api.whatsapp.com/send?phone%3D573166271148&ved=2ahUKEwi2m6OQ0KqUAxUGSTABHSmYEaYQhAd6BAgpEAE&opi=89978449&usg=AOvVaw33QmUARsQDqPYzBQ_0dwqj" target="_blank" style="color:var(--arena-suave); text-decoration:none;">+57 3106271140 - 3166271148</a></p>
+      </div>
+      <div class="contacto-chip">
+        <div class="ci-icon">📸</div>
+        <strong>Instagram</strong>
+        <p><a href="https://www.instagram.com/casalosalpes?igsh=bTUwMXd2ZmYzbmVl" target="_blank" style="color:var(--arena-suave); text-decoration:none;">@casalosalpes</a></p>
+      </div>
+      <div class="contacto-chip">
+        <div class="ci-icon">👤</div>
+        <strong>Administración</strong>
+        <p>Clara Cecilia Jaramillo</p>
+      </div>
+    </div>
+    <div style="margin-top: 2.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.4); max-width: 700px; margin-left: auto; margin-right: auto;">
+      <iframe
+        src="https://www.google.com/maps?q=Cra.+49+%2349-28,+Sevilla,+Valle+del+Cauca&output=embed"
+        width="100%" height="350" style="border:0; display:block;"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-placeholder">CLA</div>
+  <p>© 2026 Club Casa Los Alpes · Sevilla, Valle del Cauca · Consultoría: Performance People — Universidad del Valle</p>
+</footer>
+
+<script>
+// Previsualización de imágenes cargadas desde el computador
+function previewImg(input) {
+  if (!input.files || !input.files[0]) return;
+  const area = input.closest('.img-upload-area');
+  const img = area.querySelector('img.uploaded-img');
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    img.src = e.target.result;
+    img.style.display = 'block';
+    area.querySelector('.upload-icon').style.display = 'none';
+    area.querySelector('.upload-text').style.display = 'none';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
